@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Layout template for an individual procedural artwork page.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#101316">
+    <title>Artwork Page Format — Hanzhang (Henry) Yin</title>
+    <link rel="icon" type="image/x-icon" href="../../images/favicon/favicon.ico">
+    <link rel="stylesheet" href="../../stylesheet.css">
+    <script src="../../navigation.js" defer></script>
+  </head>
+  <body class="blog-page artwork-piece-page with-section-nav">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <nav class="site-nav shell" aria-label="Primary navigation">
+        <div class="site-identity">
+          <a class="wordmark" href="../../index.html" aria-label="Hanzhang Yin, home">
+            <span class="wordmark-mark" aria-hidden="true"><img src="../../images/favicon/android-chrome-192x192.png" alt="" width="34" height="34"></span>
+            <span>Hanzhang Yin</span>
+          </a>
+          <div class="page-switch" role="group" aria-label="Page selection">
+            <a href="../../index.html">Home</a>
+            <a href="../blog.html" aria-current="true">Blog</a>
+          </div>
+        </div>
+        <div class="nav-links">
+          <button class="section-menu-toggle" type="button" aria-controls="section-navigation" aria-expanded="false" aria-label="Open page index"><span aria-hidden="true">›</span></button>
+          <a class="nav-resume" href="../../data/CV_HanzhangYin.pdf">Résumé</a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="section-nav-backdrop" data-section-nav-dismiss aria-hidden="true"></div>
+    <aside class="section-nav" id="section-navigation" aria-label="Blog index">
+      <div class="section-nav-header">
+        <div><strong>Blog index</strong></div>
+        <button class="section-nav-close" type="button" data-section-nav-dismiss aria-label="Close section navigation">×</button>
+      </div>
+      <nav class="section-nav-links" aria-label="Blog pages">
+        <a href="../blog.html"><span>00</span>Overview</a>
+        <a href="../interests/blog-interests.html"><span>01</span>Interests</a>
+        <a href="../studies/blog-studies.html"><span>02</span>Studies</a>
+        <a class="is-ancestor" href="blog-artwork.html"><span>03</span>Artwork</a>
+      </nav>
+      <p class="section-nav-group-label">Artwork pages</p>
+      <nav class="section-nav-links" aria-label="Artwork page structure">
+        <a href="blog-artwork.html"><span>A.00</span>Collection</a>
+        <a href="artwork-piece-template.html" aria-current="page"><span>A.XX</span>Piece format</a>
+      </nav>
+      <p class="section-nav-group-label">On this piece</p>
+      <nav class="section-nav-links" aria-label="Artwork sections">
+        <a href="#visual" data-section-link aria-current="location"><span>01</span>Visual</a>
+        <a href="#comment" data-section-link><span>02</span>Comment</a>
+        <a href="#code" data-section-link><span>03</span>Code</a>
+      </nav>
+    </aside>
+
+    <main id="main-content">
+      <section class="blog-intro" id="top" aria-labelledby="blog-title">
+        <div class="shell">
+          <p class="eyebrow">Artwork / Piece format</p>
+          <h1 id="blog-title">Artwork title<span class="heading-period">.</span></h1>
+          <p>One sentence frames the visual idea before explaining the system behind it.</p>
+        </div>
+      </section>
+
+      <section class="section section-cream artwork-piece-visual" id="visual" aria-labelledby="visual-heading">
+        <div class="shell">
+          <a class="study-detail-back" href="blog-artwork.html">← Artwork index</a>
+          <div class="artwork-piece-layout">
+            <figure class="artwork-piece-frame">
+              <div class="artwork-visual-placeholder" role="img" aria-label="Artwork visual placeholder">Artwork visual</div>
+              <figcaption>Full output · shown without cropping</figcaption>
+            </figure>
+            <div class="artwork-piece-copy">
+              <p class="project-kicker">A.XX / Procedural study</p>
+              <h2 id="visual-heading">At a glance<span class="heading-period">.</span></h2>
+              <p>A short paragraph connects the intended visual effect to the mechanism that produces it.</p>
+              <dl class="artwork-piece-meta">
+                <div><dt>Year</dt><dd>—</dd></div>
+                <div><dt>Medium</dt><dd>GLSL / WebGL2</dd></div>
+                <div><dt>Output</dt><dd>Still / Motion</dd></div>
+                <div><dt>Source</dt><dd>Full shader</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-paper" aria-label="Artwork notes and code">
+        <div class="shell artwork-piece-notes">
+          <article id="comment">
+            <p class="section-index">02 / Comment</p>
+            <h2>Why this piece exists<span class="heading-period">.</span></h2>
+            <p>The comment stays brief and personal: the visual question, an important failed direction, and the decision that gave the final image its character.</p>
+          </article>
+          <section id="code" aria-labelledby="code-heading">
+            <p class="section-index">03 / Code</p>
+            <h2 id="code-heading">The generative core<span class="heading-period">.</span></h2>
+            <div class="code-panel">
+              <div class="code-panel-header"><span>main.frag</span><span>Focused excerpt</span></div>
+              <pre><code>void mainImage(out vec4 color, vec2 fragCoord) {
+    vec2 p = artCoord(fragCoord);
+    float field = evaluate(p, uTime);
+    color = vec4(palette(field), 1.0);
+}</code></pre>
+            </div>
+            <div class="study-detail-actions">
+              <a class="button button-quiet" href="https://github.com/Fight-Ronin/procedural_art" target="_blank" rel="noopener noreferrer">View full source ↗</a>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div><p class="footer-kicker">Let's make something behave.</p><a class="footer-email" href="mailto:hanzhang_yin@brown.edu">hanzhang_yin@brown.edu</a></div>
+        <div class="footer-meta"><p>© 2026 Hanzhang Yin</p><p>Last updated: Sep 2026</p></div>
+      </div>
+    </footer>
+  </body>
+</html>

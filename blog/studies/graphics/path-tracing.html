@@ -82,11 +82,26 @@
               <p class="section-index">G.01 / Rendering</p>
               <h2 id="study-overview">Study overview<span class="heading-period">.</span></h2>
               <p>A rendering study focused on Monte Carlo light transport and physically based rendering.</p>
+              <div class="study-detail-meta"><span>Rendering</span><span>Monte Carlo</span><span>Light transport</span></div>
               <div class="study-detail-actions">
                 <a class="button button-quiet" href="../../../images/path_tracer.png" target="_blank" rel="noopener noreferrer">Open output ↗</a>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+      <section class="section section-paper" aria-labelledby="study-notes">
+        <div class="shell study-knowledge-layout">
+          <article class="study-article">
+            <p class="section-index">Notes / G.01</p>
+            <h2 id="study-notes">From light transport to samples<span class="heading-period">.</span></h2>
+            <div class="study-takeaway"><strong>In one sentence</strong><p>Path tracing estimates the rendering equation by sampling random light paths; dividing each contribution by its sampling density keeps the estimate unbiased, while finite samples appear as noise.</p></div>
+            <section class="knowledge-block" id="mental-model"><p class="project-kicker">01 / Mental model</p><h3>Follow energy backward from the camera.</h3><p>A camera ray finds a surface, then recursively samples where the arriving light may have come from. Visibility, emission, material response, and geometry determine how much of that energy reaches the pixel.</p></section>
+            <section class="knowledge-block" id="core-mechanism"><p class="project-kicker">02 / Core mechanism</p><h3>The rendering equation becomes an estimator.</h3><p>Outgoing radiance combines emitted light with reflected incoming radiance over the surface hemisphere.</p><div class="study-equation">L<sub>o</sub>(x, ω<sub>o</sub>) = L<sub>e</sub>(x, ω<sub>o</sub>) + ∫<sub>Ω</sub> f<sub>r</sub>(x, ω<sub>i</sub>, ω<sub>o</sub>) L<sub>i</sub>(x, ω<sub>i</sub>) |n · ω<sub>i</sub>| dω<sub>i</sub></div><p>Monte Carlo integration replaces the continuous integral with weighted samples. A better sampling distribution reduces variance without changing the expected result.</p></section>
+            <section class="knowledge-block" id="implementation"><p class="project-kicker">03 / Implementation</p><h3>Keep the estimator explicit.</h3><ul><li>Generate a primary camera ray and intersect the scene.</li><li>Sample a direction from the BSDF and retain its probability density.</li><li>Accumulate throughput across bounces; stop on a miss or an emitter.</li><li>Use Russian roulette for long paths and average samples progressively in linear color.</li></ul></section>
+            <section class="knowledge-block" id="evidence"><p class="project-kicker">04 / Evidence</p><h3>Read the image as a diagnostic.</h3><p>Noise should decrease with more samples while the mean remains stable. Soft shadows, indirect illumination, and color bleeding show that multi-bounce transport is present; persistent bias or fireflies point back to sampling and weighting choices.</p></section>
+          </article>
+          <aside class="study-reading-rail" aria-label="On this note"><p class="project-kicker">On this note</p><nav><a href="#mental-model">Mental model</a><a href="#core-mechanism">Core mechanism</a><a href="#implementation">Implementation</a><a href="#evidence">Evidence</a></nav></aside>
         </div>
       </section>
     </main>

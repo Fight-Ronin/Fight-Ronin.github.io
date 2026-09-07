@@ -16,7 +16,7 @@
       <nav class="site-nav shell" aria-label="Primary navigation">
         <div class="site-identity">
           <a class="wordmark" href="../../index.html" aria-label="Hanzhang Yin, home">
-            <span class="wordmark-mark" aria-hidden="true">HY</span>
+            <span class="wordmark-mark" aria-hidden="true"><img src="../../images/favicon/android-chrome-192x192.png" alt="" width="34" height="34"></span>
             <span>Hanzhang Yin</span>
           </a>
           <div class="page-switch" role="group" aria-label="Page selection">
@@ -45,6 +45,11 @@
         <a href="../studies/blog-studies.html"><span>02</span>Studies</a>
         <a href="blog-artwork.html" aria-current="page"><span>03</span>Artwork</a>
       </nav>
+      <p class="section-nav-group-label">Artwork pages</p>
+      <nav class="section-nav-links" aria-label="Artwork page structure">
+        <a href="#collection" data-section-link aria-current="location"><span>A.00</span>Collection</a>
+        <a href="artwork-piece-template.html"><span>A.XX</span>Piece format</a>
+      </nav>
     </aside>
 
     <main id="main-content">
@@ -56,45 +61,30 @@
         </div>
       </section>
 
-      <section class="section section-cream" aria-labelledby="artwork-heading">
+      <section class="section section-cream" id="collection" aria-labelledby="artwork-heading">
         <div class="shell">
           <div class="section-heading">
             <div>
-              <p class="section-index">03 / Procedural art</p>
-              <h2 id="artwork-heading">The engine behind the work<span class="heading-period">.</span></h2>
+              <p class="section-index">03 / Visual collection</p>
+              <h2 id="artwork-heading">The work comes first<span class="heading-period">.</span></h2>
             </div>
-            <p>A shader-first WebGL2 foundation for procedural artwork that stays reproducible from preview to export.</p>
+            <p>Each published piece will open into a focused page for the full visual, a short comment, and the code that shapes it.</p>
           </div>
 
-          <article class="artwork-engine" aria-labelledby="engine-title">
-            <div class="artwork-engine-copy">
-              <p class="project-kicker">Creation engine / WebGL2</p>
-              <h3 id="engine-title">procedural_art<span class="heading-period">.</span></h3>
-              <p>Hand-built for deterministic, resolution-independent artwork: each frame is reproducible from its seed and frame number, whether it is previewed, rendered, or exported in tiles.</p>
-              <div class="artwork-engine-traits" aria-label="Engine characteristics">
-                <span>GLSL-first</span>
-                <span>Deterministic frames</span>
-                <span>Tiled export</span>
-              </div>
-              <div class="artwork-engine-actions">
-                <a class="button button-quiet" href="https://github.com/Fight-Ronin/procedural_art" target="_blank" rel="noopener noreferrer">Explore the engine on GitHub ↗</a>
-              </div>
+          <div class="artwork-empty-index">
+            <div class="artwork-empty-copy">
+              <p class="project-kicker">Collection 00 / In progress</p>
+              <h3>The first collection is being prepared<span class="heading-period">.</span></h3>
+              <p>No work is published here yet. The layout is ready, but the collection will stay quiet until each piece has its visual, code, and comment prepared together.</p>
+              <a class="button button-quiet" href="artwork-piece-template.html">View the piece format ↗</a>
             </div>
-            <div class="artwork-engine-layers" aria-label="Engine architecture">
-              <p class="project-kicker">Architecture</p>
+            <div class="artwork-page-map" aria-label="Artwork detail page structure">
+              <p class="project-kicker">Every piece includes</p>
               <ol>
-                <li><code>basics/</code><span>pure GLSL function library</span></li>
-                <li><code>visualization/</code><span>TypeScript and WebGL2 infrastructure</span></li>
-                <li><code>artwork/</code><span>self-contained GLSL and JSON pieces</span></li>
+                <li><span>01</span><div><strong>Visual</strong><p>The uncropped artwork at the largest useful scale.</p></div></li>
+                <li><span>02</span><div><strong>Comment</strong><p>The visual question, decision, and personal reading.</p></div></li>
+                <li><span>03</span><div><strong>Code</strong><p>A focused excerpt with a path to the full source.</p></div></li>
               </ol>
-            </div>
-          </article>
-
-          <div class="notes-empty artwork-empty">
-            <p class="project-kicker">Works in progress</p>
-            <p>Procedural art studies will appear here as the collection grows, created with a hand-built WebGL engine.</p>
-            <div class="artwork-engine-actions">
-              <a class="button button-quiet" href="https://github.com/Fight-Ronin/procedural_art" target="_blank" rel="noopener noreferrer">Explore the engine on GitHub ↗</a>
             </div>
           </div>
         </div>
