@@ -1,32 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A graphics study in Stable Fluids-style incompressible gas simulation.">
-    <meta name="theme-color" content="#101316">
-    <title>Fluid Simulation — Graphics Studies — Hanzhang (Henry) Yin</title>
-    <link rel="icon" type="image/x-icon" href="../../../images/favicon/favicon.ico">
-    <link rel="stylesheet" href="../../../stylesheet.css">
-    <script src="../../../navigation.js" defer></script>
-  </head>
-  <body class="blog-page with-section-nav">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header"><nav class="site-nav shell" aria-label="Primary navigation"><div class="site-identity"><a class="wordmark" href="../../../index.html" aria-label="Hanzhang Yin, home"><span class="wordmark-mark" aria-hidden="true"><img src="../../../images/favicon/android-chrome-192x192.png" alt="" width="34" height="34"></span><span>Hanzhang Yin</span></a><div class="page-switch" role="group" aria-label="Page selection"><a href="../../../index.html">Home</a><a href="../../blog.html" aria-current="true">Blog</a></div></div><div class="nav-links"><button class="section-menu-toggle" type="button" aria-controls="section-navigation" aria-expanded="false" aria-label="Open page index"><span aria-hidden="true">›</span></button><a class="nav-resume" href="../../../data/CV_HanzhangYin.pdf">Résumé</a></div></nav></header>
-    <div class="section-nav-backdrop" data-section-nav-dismiss aria-hidden="true"></div>
-    <aside class="section-nav" id="section-navigation" aria-label="Blog index">
-      <div class="section-nav-header"><div><strong>Blog index</strong></div><button class="section-nav-close" type="button" data-section-nav-dismiss aria-label="Close section navigation">×</button></div>
-      <nav class="section-nav-links" aria-label="Blog pages"><a href="../../blog.html"><span>00</span>Overview</a><a href="../../interests/blog-interests.html"><span>01</span>Interests</a><a class="is-ancestor" href="../blog-studies.html"><span>02</span>Studies</a><a href="../../artwork/blog-artwork.html"><span>03</span>Artwork</a></nav>
-      <p class="section-nav-group-label">Study topics</p>
-      <nav class="section-nav-links" aria-label="Study topics"><a href="../blog-studies.html"><span>02.0</span>All topics</a><a class="is-ancestor" href="../blog-studies-graphics.html"><span>02.1</span>Graphics</a><a href="../blog-studies-ml.html"><span>02.2</span>Machine Learning</a><a href="../blog-studies-ai-infrastructure.html"><span>02.3</span>AI Infrastructure</a><a href="../blog-studies-reinforcement-learning.html"><span>02.4</span>Reinforcement Learning</a></nav>
-      <p class="section-nav-group-label">Graphics studies</p>
-      <nav class="section-nav-links" aria-label="Graphics studies"><a href="path-tracing.html"><span>G.01</span>Path Tracing</a><a href="geometry-processing.html"><span>G.02</span>Geometry</a><a href="arap-deformation.html"><span>G.03</span>ARAP</a><a href="fluid-simulation.html" aria-current="page"><span>G.04</span>Fluids</a></nav>
-    </aside>
-    <main id="main-content">
-      <section class="blog-intro" id="top" aria-labelledby="blog-title"><div class="shell"><p class="eyebrow">Blog / Studies / Graphics / G.04</p><h1 id="blog-title">Fluid Simulation<span class="heading-period">.</span></h1><p>Stable Fluids-style incompressible gas simulation on an Eulerian grid.</p></div></section>
-      <section class="section section-cream study-detail" aria-labelledby="study-overview"><div class="shell"><a class="study-detail-back" href="../blog-studies-graphics.html">← Graphics index</a><div class="study-detail-layout"><figure class="study-detail-visual"><a href="../../../images/sim.gif" target="_blank" rel="noopener noreferrer"><img src="../../../images/sim.gif" alt="Stable Fluids simulation"></a><figcaption>Fluid-simulation study output</figcaption></figure><div class="study-detail-copy"><p class="section-index">G.04 / Simulation</p><h2 id="study-overview">Study overview<span class="heading-period">.</span></h2><p>An incompressible gas-simulation study based on the Stable Fluids method and an Eulerian grid.</p><div class="study-detail-meta"><span>Simulation</span><span>Eulerian grid</span><span>Projection</span></div><div class="study-detail-actions"><a class="button button-quiet" href="../../../images/sim.gif" target="_blank" rel="noopener noreferrer">Open output ↗</a><a class="button button-quiet" href="https://www.dgp.toronto.edu/public_user/stam/reality/Research/pdf/ns.pdf" target="_blank" rel="noopener noreferrer">Read paper ↗</a></div></div></div></div></section>
-      <section class="section section-paper" aria-labelledby="study-notes"><div class="shell study-knowledge-layout"><article class="study-article"><p class="section-index">Notes / G.04</p><h2 id="study-notes">Advection moves; projection makes it incompressible<span class="heading-period">.</span></h2><div class="study-takeaway"><strong>In one sentence</strong><p>A Stable Fluids solver advances velocity through advection and forces, then projects the field so that it satisfies the incompressibility constraint.</p></div><section class="knowledge-block" id="mental-model"><p class="project-kicker">01 / Mental model</p><h3>Store motion in space, not on particles.</h3><p>An Eulerian solver stores velocity and density on a fixed grid. At each time step, the field carries quantities through the domain, external forces change the motion, and pressure removes unwanted compression.</p></section><section class="knowledge-block" id="core-mechanism"><p class="project-kicker">02 / Core mechanism</p><h3>Split a difficult equation into manageable stages.</h3><div class="study-equation">∂u/∂t + (u · ∇)u = −∇p + ν∇²u + f &nbsp;&nbsp; with &nbsp;&nbsp; ∇ · u = 0</div><p>Semi-Lagrangian advection provides stability; the pressure projection solves a Poisson problem and subtracts its gradient to produce a divergence-free velocity field.</p></section><section class="knowledge-block" id="implementation"><p class="project-kicker">03 / Implementation</p><h3>Make every stage testable.</h3><ul><li>Backtrace through the velocity field and interpolate the previous values.</li><li>Add forces and apply consistent boundary conditions.</li><li>Solve pressure from the velocity divergence.</li><li>Subtract the pressure gradient, then advect density for visualization.</li></ul></section><section class="knowledge-block" id="evidence"><p class="project-kicker">04 / Evidence</p><h3>Measure the constraint behind the motion.</h3><p>Check divergence after projection, not only whether the smoke looks fluid. Vortices and coherent transport indicate useful motion; excessive blur exposes numerical diffusion, while boundary leaks point to inconsistent edge handling.</p></section></article><aside class="study-reading-rail" aria-label="On this note"><p class="project-kicker">On this note</p><nav><a href="#mental-model">Mental model</a><a href="#core-mechanism">Core mechanism</a><a href="#implementation">Implementation</a><a href="#evidence">Evidence</a></nav></aside></div></section>
-    </main>
-    <footer class="site-footer"><div class="shell footer-grid"><div><p class="footer-kicker">Let's make something behave.</p><a class="footer-email" href="mailto:hanzhang_yin@brown.edu">hanzhang_yin@brown.edu</a></div><div class="footer-meta"><p>© 2026 Hanzhang Yin</p><p>Last updated: Sep 2026</p></div></div></footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fluid Simulation — Hanzhang (Henry) Yin</title>
+<meta name="description" content="How a Stable Fluids solver works: semi-Lagrangian advection, pressure projection, boundary conditions, and checking divergence.">
+<meta name="theme-color" content="#f7f7f6">
+<link rel="canonical" href="https://fight-ronin.github.io/blog/studies/graphics/fluid-simulation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hanzhang (Henry) Yin">
+<meta property="og:title" content="Fluid Simulation — Hanzhang (Henry) Yin">
+<meta property="og:description" content="How a Stable Fluids solver works: semi-Lagrangian advection, pressure projection, boundary conditions, and checking divergence.">
+<meta property="og:url" content="https://fight-ronin.github.io/blog/studies/graphics/fluid-simulation.html">
+<meta property="og:image" content="https://fight-ronin.github.io/img/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hanzhang (Henry) Yin: graphics, simulation, and embodied AI, beside an open microwave with a coral teapot inside">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../../../images/favicon/apple-touch-icon.png">
+<link rel="icon" href="../../../favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400..600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav aria-label="Main"><a href="../../../index.html"><img src="../../../img/teapot.png" width="44" height="44" alt="Hanzhang Yin, home"></a><a href="../../../index.html#research">Research</a><a href="../../../index.html#looks">Projects</a><a href="../../../blog/blog.html">Blog</a><a href="../../../index.html#about">About</a><a href="../../../data/CV_HanzhangYin.pdf">Résumé</a></nav>
+<main id="content">
+<header class="page note"><div class="txt"><a class="back" href="../../blog.html">Blog</a><h1>Fluid Simulation</h1><p class="lede">Stable Fluids-style incompressible gas simulation on an Eulerian grid.</p><p class="s">Simulation, Eulerian grid, projection</p><div class="go"><a href="https://www.dgp.toronto.edu/public_user/stam/reality/Research/pdf/ns.pdf">Read the paper</a></div></div>
+<figure><video src="../../../img/note-fluid.mp4" poster="../../../img/note-fluid.webp" width="600" height="452" muted loop playsinline preload="none" autoplay controls aria-label="White particles rising and spreading inside a wireframe box"></video></figure></header>
+<div class="band read-on"><nav class="toc" aria-label="On this note"><a href="#mental-model">Mental model</a><a href="#core-mechanism">Core mechanism</a><a href="#implementation">Implementation</a><a href="#evidence">Evidence</a></nav>
+<article class="prose"><h2>Advection moves; projection makes it incompressible</h2><p class="sum">A Stable Fluids solver advances velocity through advection and forces, then projects the field so that it satisfies the incompressibility constraint.</p>
+  <section id="mental-model"><p class="s">Mental model</p><h3>Store motion in space, not on particles.</h3><p>An Eulerian solver stores velocity and density on a fixed grid. At each time step, the field carries quantities through the domain, external forces change the motion, and pressure removes unwanted compression.</p></section>
+  <section id="core-mechanism"><p class="s">Core mechanism</p><h3>Split a difficult equation into manageable stages.</h3><div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mrow><mfrac><mrow><mo>∂</mo><mi>u</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mrow><mo>(</mo><mi>u</mi><mo>·</mo><mi mathvariant="normal">∇</mi><mo>)</mo></mrow><mi>u</mi><mo>=</mo><mo>−</mo><mi mathvariant="normal">∇</mi><mi>p</mi><mo>+</mo><mi>ν</mi><msup><mi mathvariant="normal">∇</mi><mn>2</mn></msup><mi>u</mi><mo>+</mo><mi>f</mi></mrow></math><math display="block"><mtext>with</mtext><mspace width="1.6em"/><mi mathvariant="normal">∇</mi><mo>·</mo><mi>u</mi><mo>=</mo><mn>0</mn></math></div><p>Semi-Lagrangian advection provides stability; the pressure projection solves a Poisson problem and subtracts its gradient to produce a divergence-free velocity field.</p></section>
+  <section id="implementation"><p class="s">Implementation</p><h3>Make every stage testable.</h3><ul><li>Backtrace through the velocity field and interpolate the previous values.</li><li>Add forces and apply consistent boundary conditions.</li><li>Solve pressure from the velocity divergence.</li><li>Subtract the pressure gradient, then advect density for visualization.</li></ul></section>
+  <section id="evidence"><p class="s">Evidence</p><h3>Measure the constraint behind the motion.</h3><p>Check divergence after projection, not only whether the smoke looks fluid. Vortices and coherent transport indicate useful motion; excessive blur exposes numerical diffusion, while boundary leaks point to inconsistent edge handling.</p></section>
+</article></div>
+<section class="more"><div class="topic"><div class="head"><h2>More in Graphics</h2><div class="sketch"><svg data-live="light" viewBox="8 4 304 190" role="img" aria-label="A light path in a box: from the camera to a wall, to a sphere, to the light"><path d="M10 192L310 192L310 8L10 8Z"/><path d="M67.4 156.8L252.6 156.8L252.6 43.2L67.4 43.2Z"/><path d="M10 192L67.4 156.8"/><path d="M310 192L252.6 156.8"/><path d="M310 8L252.6 43.2"/><path d="M10 8L67.4 43.2"/><path class="dyn" d="M117 22.4L203 22.4L195.3 36.4L124.7 36.4Z"/><circle cx="198.2" cy="130.5" r="39.7"/><ellipse class="lo" cx="198.2" cy="130.5" rx="39.7" ry="11.9"/><path pathLength="1" class="run" d="M175 192L45.5 108.4L169.1 103.5L157.7 29.8"/><circle class="pt" cx="45.5" cy="108.4" r="4"/><circle class="pt" cx="169.1" cy="103.5" r="4"/><circle class="pt" cx="157.7" cy="29.8" r="4"/></svg><img src="../../../img/note-path.webp" width="476" height="376" loading="lazy" alt=""><img src="../../../img/note-geo.webp" width="800" height="579" loading="lazy" alt=""><video src="../../../img/note-arap.mp4" poster="../../../img/note-arap.webp" width="672" height="504" muted loop playsinline preload="none" aria-hidden="true"></video></div></div><ul><li><a href="path-tracing.html"><b>Path Tracing</b><span>From the rendering equation to an unbiased Monte Carlo estimator.</span></a></li>
+<li><a href="geometry-processing.html"><b>Geometry Processing</b><span>Topology, neighborhoods, and local operators for editing meshes.</span></a></li>
+<li><a href="arap-deformation.html"><b>ARAP Deformation</b><span>Local rigidity, global constraints, and an alternating solve.</span></a></li>
+</ul></div></section>
+</main>
+<footer class="band"><a href="mailto:hanzhang_yin@brown.edu">hanzhang_yin@brown.edu</a><a href="https://github.com/Fight-Ronin/">GitHub</a><a href="https://www.linkedin.com/in/henryyin12/">LinkedIn</a><a href="https://x.com/HenryRuuu">X</a><span>© 2026 Hanzhang Yin</span></footer>
+<script type="module" src="../../../page.js"></script><script type="module" src="../../../sketch.js"></script>
+</body>
 </html>

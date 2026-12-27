@@ -1,32 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A graphics study in as-rigid-as-possible mesh deformation.">
-    <meta name="theme-color" content="#101316">
-    <title>ARAP Deformation — Graphics Studies — Hanzhang (Henry) Yin</title>
-    <link rel="icon" type="image/x-icon" href="../../../images/favicon/favicon.ico">
-    <link rel="stylesheet" href="../../../stylesheet.css">
-    <script src="../../../navigation.js" defer></script>
-  </head>
-  <body class="blog-page with-section-nav">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header"><nav class="site-nav shell" aria-label="Primary navigation"><div class="site-identity"><a class="wordmark" href="../../../index.html" aria-label="Hanzhang Yin, home"><span class="wordmark-mark" aria-hidden="true"><img src="../../../images/favicon/android-chrome-192x192.png" alt="" width="34" height="34"></span><span>Hanzhang Yin</span></a><div class="page-switch" role="group" aria-label="Page selection"><a href="../../../index.html">Home</a><a href="../../blog.html" aria-current="true">Blog</a></div></div><div class="nav-links"><button class="section-menu-toggle" type="button" aria-controls="section-navigation" aria-expanded="false" aria-label="Open page index"><span aria-hidden="true">›</span></button><a class="nav-resume" href="../../../data/CV_HanzhangYin.pdf">Résumé</a></div></nav></header>
-    <div class="section-nav-backdrop" data-section-nav-dismiss aria-hidden="true"></div>
-    <aside class="section-nav" id="section-navigation" aria-label="Blog index">
-      <div class="section-nav-header"><div><strong>Blog index</strong></div><button class="section-nav-close" type="button" data-section-nav-dismiss aria-label="Close section navigation">×</button></div>
-      <nav class="section-nav-links" aria-label="Blog pages"><a href="../../blog.html"><span>00</span>Overview</a><a href="../../interests/blog-interests.html"><span>01</span>Interests</a><a class="is-ancestor" href="../blog-studies.html"><span>02</span>Studies</a><a href="../../artwork/blog-artwork.html"><span>03</span>Artwork</a></nav>
-      <p class="section-nav-group-label">Study topics</p>
-      <nav class="section-nav-links" aria-label="Study topics"><a href="../blog-studies.html"><span>02.0</span>All topics</a><a class="is-ancestor" href="../blog-studies-graphics.html"><span>02.1</span>Graphics</a><a href="../blog-studies-ml.html"><span>02.2</span>Machine Learning</a><a href="../blog-studies-ai-infrastructure.html"><span>02.3</span>AI Infrastructure</a><a href="../blog-studies-reinforcement-learning.html"><span>02.4</span>Reinforcement Learning</a></nav>
-      <p class="section-nav-group-label">Graphics studies</p>
-      <nav class="section-nav-links" aria-label="Graphics studies"><a href="path-tracing.html"><span>G.01</span>Path Tracing</a><a href="geometry-processing.html"><span>G.02</span>Geometry</a><a href="arap-deformation.html" aria-current="page"><span>G.03</span>ARAP</a><a href="fluid-simulation.html"><span>G.04</span>Fluids</a></nav>
-    </aside>
-    <main id="main-content">
-      <section class="blog-intro" id="top" aria-labelledby="blog-title"><div class="shell"><p class="eyebrow">Blog / Studies / Graphics / G.03</p><h1 id="blog-title">ARAP Deformation<span class="heading-period">.</span></h1><p>Interactive mesh deformation using as-rigid-as-possible energy.</p></div></section>
-      <section class="section section-cream study-detail" aria-labelledby="study-overview"><div class="shell"><a class="study-detail-back" href="../blog-studies-graphics.html">← Graphics index</a><div class="study-detail-layout"><figure class="study-detail-visual"><a href="../../../images/ARAP_armadillo.gif" target="_blank" rel="noopener noreferrer"><img src="../../../images/ARAP_armadillo.gif" alt="As-rigid-as-possible armadillo deformation"></a><figcaption>ARAP deformation study output</figcaption></figure><div class="study-detail-copy"><p class="section-index">G.03 / Deformation</p><h2 id="study-overview">Study overview<span class="heading-period">.</span></h2><p>An interactive mesh-deformation study using as-rigid-as-possible energy.</p><div class="study-detail-meta"><span>Deformation</span><span>Optimization</span><span>Sparse solve</span></div><div class="study-detail-actions"><a class="button button-quiet" href="../../../images/ARAP_armadillo.gif" target="_blank" rel="noopener noreferrer">Open output ↗</a><a class="button button-quiet" href="https://igl.ethz.ch/projects/ARAP/arap_web.pdf" target="_blank" rel="noopener noreferrer">Read paper ↗</a></div></div></div></div></section>
-      <section class="section section-paper" aria-labelledby="study-notes"><div class="shell study-knowledge-layout"><article class="study-article"><p class="section-index">Notes / G.03</p><h2 id="study-notes">Deform globally, stay rigid locally<span class="heading-period">.</span></h2><div class="study-takeaway"><strong>In one sentence</strong><p>ARAP alternates between estimating the best local rotations and solving globally consistent vertex positions under user constraints.</p></div><section class="knowledge-block" id="mental-model"><p class="project-kicker">01 / Mental model</p><h3>Move the handles without melting the surface.</h3><p>The user supplies positional constraints, while the energy asks every local neighborhood to remain as close as possible to a rigid transform. The result balances local shape preservation with global editability.</p></section><section class="knowledge-block" id="core-mechanism"><p class="project-kicker">02 / Core mechanism</p><h3>A local-global optimization.</h3><div class="study-equation">E(V′) = Σ<sub>(i,j)</sub> w<sub>ij</sub> ‖(v′<sub>i</sub> − v′<sub>j</sub>) − R<sub>i</sub>(v<sub>i</sub> − v<sub>j</sub>)‖²</div><p>The local step estimates each rotation; the global step solves for positions that best agree with those rotations and the fixed handles.</p></section><section class="knowledge-block" id="implementation"><p class="project-kicker">03 / Implementation</p><h3>Separate what changes from what can be prefactored.</h3><ul><li>Choose handles and fixed vertices as explicit constraints.</li><li>Build cotangent weights and the sparse system once.</li><li>Estimate rotations with a small SVD for each neighborhood.</li><li>Solve positions, update rotations, and iterate until stable.</li></ul></section><section class="knowledge-block" id="evidence"><p class="project-kicker">04 / Evidence</p><h3>Look for preserved local detail.</h3><p>Good deformation keeps edge lengths and surface features plausible around the edit. Flips, collapsed triangles, or distortion far from the handle reveal weak constraints, poor weights, or a difficult initialization.</p></section></article><aside class="study-reading-rail" aria-label="On this note"><p class="project-kicker">On this note</p><nav><a href="#mental-model">Mental model</a><a href="#core-mechanism">Core mechanism</a><a href="#implementation">Implementation</a><a href="#evidence">Evidence</a></nav></aside></div></section>
-    </main>
-    <footer class="site-footer"><div class="shell footer-grid"><div><p class="footer-kicker">Let's make something behave.</p><a class="footer-email" href="mailto:hanzhang_yin@brown.edu">hanzhang_yin@brown.edu</a></div><div class="footer-meta"><p>© 2026 Hanzhang Yin</p><p>Last updated: Sep 2026</p></div></div></footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARAP Deformation — Hanzhang (Henry) Yin</title>
+<meta name="description" content="How as-rigid-as-possible (ARAP) mesh deformation works: the energy, the local-global solve, cotangent weights, and what good results look like.">
+<meta name="theme-color" content="#f7f7f6">
+<link rel="canonical" href="https://fight-ronin.github.io/blog/studies/graphics/arap-deformation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hanzhang (Henry) Yin">
+<meta property="og:title" content="ARAP Deformation — Hanzhang (Henry) Yin">
+<meta property="og:description" content="How as-rigid-as-possible (ARAP) mesh deformation works: the energy, the local-global solve, cotangent weights, and what good results look like.">
+<meta property="og:url" content="https://fight-ronin.github.io/blog/studies/graphics/arap-deformation.html">
+<meta property="og:image" content="https://fight-ronin.github.io/img/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hanzhang (Henry) Yin: graphics, simulation, and embodied AI, beside an open microwave with a coral teapot inside">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../../../images/favicon/apple-touch-icon.png">
+<link rel="icon" href="../../../favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400..600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav aria-label="Main"><a href="../../../index.html"><img src="../../../img/teapot.png" width="44" height="44" alt="Hanzhang Yin, home"></a><a href="../../../index.html#research">Research</a><a href="../../../index.html#looks">Projects</a><a href="../../../blog/blog.html">Blog</a><a href="../../../index.html#about">About</a><a href="../../../data/CV_HanzhangYin.pdf">Résumé</a></nav>
+<main id="content">
+<header class="page note"><div class="txt"><a class="back" href="../../blog.html">Blog</a><h1>ARAP Deformation</h1><p class="lede">Interactive mesh deformation using as-rigid-as-possible energy.</p><p class="s">Deformation, optimization, sparse solve</p><div class="go"><a href="https://igl.ethz.ch/projects/ARAP/arap_web.pdf">Read the paper</a></div></div>
+<figure><video src="../../../img/note-arap.mp4" poster="../../../img/note-arap.webp" width="672" height="504" muted loop playsinline preload="none" autoplay controls aria-label="Purple armadillo mesh being posed with ARAP deformation"></video></figure></header>
+<div class="band read-on"><nav class="toc" aria-label="On this note"><a href="#mental-model">Mental model</a><a href="#core-mechanism">Core mechanism</a><a href="#implementation">Implementation</a><a href="#evidence">Evidence</a></nav>
+<article class="prose"><h2>Deform globally, stay rigid locally</h2><p class="sum">ARAP alternates between estimating the best local rotations and solving globally consistent vertex positions under user constraints.</p>
+  <section id="mental-model"><p class="s">Mental model</p><h3>Move the handles without melting the surface.</h3><p>The user supplies positional constraints, while the energy asks every local neighborhood to remain as close as possible to a rigid transform. The result balances local shape preservation with global editability.</p></section>
+  <section id="core-mechanism"><p class="s">Core mechanism</p><h3>A local-global optimization.</h3><div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mi>E</mi><mrow><mo>(</mo><msup><mi>V</mi><mo>′</mo></msup><mo>)</mo></mrow><mo>=</mo><munder><mo largeop="true" movablelimits="false">∑</mo><mrow><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo></mrow></munder><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mrow><mo>‖</mo><mrow><mo>(</mo><msubsup><mi>v</mi><mi>i</mi><mo>′</mo></msubsup><mo>−</mo><msubsup><mi>v</mi><mi>j</mi><mo>′</mo></msubsup><mo>)</mo></mrow><mo>−</mo><msub><mi>R</mi><mi>i</mi></msub><mrow><mo>(</mo><msub><mi>v</mi><mi>i</mi></msub><mo>−</mo><msub><mi>v</mi><mi>j</mi></msub><mo>)</mo></mrow><mo>‖</mo></mrow><mn>2</mn></msup></math></div><p>The local step estimates each rotation; the global step solves for positions that best agree with those rotations and the fixed handles.</p></section>
+  <section id="implementation"><p class="s">Implementation</p><h3>Separate what changes from what can be prefactored.</h3><ul><li>Choose handles and fixed vertices as explicit constraints.</li><li>Build cotangent weights and the sparse system once.</li><li>Estimate rotations with a small SVD for each neighborhood.</li><li>Solve positions, update rotations, and iterate until stable.</li></ul></section>
+  <section id="evidence"><p class="s">Evidence</p><h3>Look for preserved local detail.</h3><p>Good deformation keeps edge lengths and surface features plausible around the edit. Flips, collapsed triangles, or distortion far from the handle reveal weak constraints, poor weights, or a difficult initialization.</p></section>
+</article></div>
+<section class="more"><div class="topic"><div class="head"><h2>More in Graphics</h2><div class="sketch"><svg data-live="light" viewBox="8 4 304 190" role="img" aria-label="A light path in a box: from the camera to a wall, to a sphere, to the light"><path d="M10 192L310 192L310 8L10 8Z"/><path d="M67.4 156.8L252.6 156.8L252.6 43.2L67.4 43.2Z"/><path d="M10 192L67.4 156.8"/><path d="M310 192L252.6 156.8"/><path d="M310 8L252.6 43.2"/><path d="M10 8L67.4 43.2"/><path class="dyn" d="M117 22.4L203 22.4L195.3 36.4L124.7 36.4Z"/><circle cx="198.2" cy="130.5" r="39.7"/><ellipse class="lo" cx="198.2" cy="130.5" rx="39.7" ry="11.9"/><path pathLength="1" class="run" d="M175 192L45.5 108.4L169.1 103.5L157.7 29.8"/><circle class="pt" cx="45.5" cy="108.4" r="4"/><circle class="pt" cx="169.1" cy="103.5" r="4"/><circle class="pt" cx="157.7" cy="29.8" r="4"/></svg><video src="../../../img/note-fluid.mp4" poster="../../../img/note-fluid.webp" width="600" height="452" muted loop playsinline preload="none" aria-hidden="true"></video><img src="../../../img/note-path.webp" width="476" height="376" loading="lazy" alt=""><img src="../../../img/note-geo.webp" width="800" height="579" loading="lazy" alt=""></div></div><ul><li><a href="fluid-simulation.html"><b>Fluid Simulation</b><span>Advection, pressure projection, and incompressible flow on a grid.</span></a></li>
+<li><a href="path-tracing.html"><b>Path Tracing</b><span>From the rendering equation to an unbiased Monte Carlo estimator.</span></a></li>
+<li><a href="geometry-processing.html"><b>Geometry Processing</b><span>Topology, neighborhoods, and local operators for editing meshes.</span></a></li>
+</ul></div></section>
+</main>
+<footer class="band"><a href="mailto:hanzhang_yin@brown.edu">hanzhang_yin@brown.edu</a><a href="https://github.com/Fight-Ronin/">GitHub</a><a href="https://www.linkedin.com/in/henryyin12/">LinkedIn</a><a href="https://x.com/HenryRuuu">X</a><span>© 2026 Hanzhang Yin</span></footer>
+<script type="module" src="../../../page.js"></script><script type="module" src="../../../sketch.js"></script>
+</body>
 </html>
