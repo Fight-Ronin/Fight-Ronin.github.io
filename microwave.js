@@ -66,7 +66,7 @@ export function buildMicrowave() {
   const lock = group('lock');
   add(lock, rb(.26,.5,.34,.03), M.black, 1.27,.72,1.32); add(lock, rb(.05,.34,.05,.015), M.steel, 1.2,.72,1.53).rotation.x = -.35;
   for (const y of [.58,.72,.86]) add(lock, rb(.14,.05,.05,.01), M.brass, 1.45,y,1.3);
-  add(lock, rb(.26,.5,.34,.03), M.black, 1.27,-.72,1.32);
+  add(cavity, rb(.26,.5,.34,.03), M.black, 1.27,-.72,1.32); // the lower switch stays behind the frame
 
   // Door, hinged at its left edge
   const door = group('door'); door.position.set(-2.43,0,1.72);
@@ -103,9 +103,15 @@ export function buildMicrowave() {
 
   // How far each part travels in the exploded view, and what each rule points at
   const home = Object.fromEntries(Object.entries(parts).map(([k,o]) => [k,o.position.clone()]));
-  const away = {cover:V(-.1,.75,-2.5), cavity:V(-.1,0,-.5), table:V(-.1,-.12,1.5), works:V(.75,.1,-1.0), lock:V(.5,.45,.9), door:V(-.55,-.1,3.1), panel:V(.75,-.1,2.3)};
-  const explode = t => { for (const k in parts) parts[k].position.copy(home[k]).addScaledVector(away[k],t); };
+  // Each part leaves the way it could be taken out by hand, so nothing passes through anything: the cover slides off the back before it lifts,
+  // the electrics move aside once it is clear, and the switch slides out from behind the frame before it comes forward.
+  // One step is [travel, from, to], with from and to as fractions of the whole move.
+  const away = {
+    cover:[[V(0,0,-3.85),0,.72],[V(-1.5,1.2,0),.7,1]], cavity:[[V(0,0,-.5),0,1]], table:[[V(0,.03,1.5),.06,1]],
+    works:[[V(1.55,.35,.3),.55,1]], lock:[[V(0,0,-.5),0,.6],[V(1.6,0,0),.22,.66],[V(.6,-.9,1.4),.64,1]],
+    door:[[V(-.55,-.1,3.1),0,1]], panel:[[V(.75,-.1,2.3),0,1]] };
+  const explode = t => { for (const k in parts) { const o = parts[k].position.copy(home[k]); for (const [v,a,b] of away[k]) o.addScaledVector(v,Math.max(0,Math.min(1,(t-a)/(b-a)))); } };
   const anchor = (obj,x,y,z) => { const a = new THREE.Object3D(); a.position.set(x,y,z); obj.add(a); return a; };
-  const anchors = { latch:anchor(D,1.78,.72,-.2), interlock:anchor(lock,1.3,.95,1.35), timer:anchor(dial,.2,.2,.2), button:anchor(open,.4,0,.1), coupling:anchor(table,-.35,.03,1.27), door:anchor(cavity,1.22,-.72,1.72), start:anchor(start,.4,0,.1) };
+  const anchors = { latch:anchor(D,1.78,-.72,-.3), interlock:anchor(lock,1.51,.72,1.32), timer:anchor(panel,.2,-.15,.42), button:anchor(open,.4,0,.1), coupling:anchor(table,.45,.02,1.25), foot:anchor(panel,.53,-1.37,.24), side:anchor(works,2.25,-.85,-1.15) };
   return {root, parts, D, dial, start, open, lamp, bulb, spin, liner:M.liner, screen, explode, anchors};
 }

@@ -91,9 +91,9 @@ const SIM = {
   air(svg) {
     const run = svg.querySelector('.run'), tube = new Path2D(run.getAttribute('d')), keys = [...svg.querySelectorAll('.press')], down = [0,0,0], wide = parseFloat(getComputedStyle(run).strokeWidth); let t = 0, beat = 0, want = [0,0,0];
     const FINGERS = [[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,1,1],[1,0,1],[0,0,0]];
-    return (c,dt,ptr) => { t += dt; if ((beat -= dt) < 0) { beat = [.32,.32,.64,.96][R()*4|0]; want = FINGERS[R()*FINGERS.length|0]; }
-      keys.forEach((k,i) => { const w = ptr ? +(Math.abs(ptr.x-130-24*i) < 12) : want[i]; down[i] += (w-down[i])*Math.min(1,dt*18); k.setAttribute('transform',`translate(0 ${(down[i]*9).toFixed(2)})`); });
-      c.strokeStyle = c.fillStyle = CORAL; c.lineWidth = wide; c.globalAlpha = .28; c.stroke(tube); c.globalAlpha = 1; c.setLineDash([70,58]); c.lineDashOffset = -t*62; c.stroke(tube); c.setLineDash([]); };
+    return (c,dt,ptr) => { const play = svg.play; t += dt*(play?.on ? 2.6 : 1); if ((beat -= dt) < 0) { beat = [.32,.32,.64,.96][R()*4|0]; want = FINGERS[R()*FINGERS.length|0]; }
+      keys.forEach((k,i) => { const w = play?.held ? +play.held[i] : ptr ? 0 : want[i]; down[i] += (w-down[i])*Math.min(1,dt*18); k.setAttribute('transform',`translate(0 ${(down[i]*9).toFixed(2)})`); });
+      c.strokeStyle = c.fillStyle = CORAL; c.lineWidth = wide; c.globalAlpha = play?.on ? .6 : .28; c.stroke(tube); c.globalAlpha = 1; c.setLineDash([70,58]); c.lineDashOffset = -t*62; c.stroke(tube); c.setLineDash([]); };
   },
 };
 

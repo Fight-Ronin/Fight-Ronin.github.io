@@ -23,7 +23,7 @@ function run() {
     const box = (w,h,x,y,z,k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k), side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); s.add(m); };
     box(12,6,0,13,3,5); box(3,14,-13,3,7,7); box(5,10,14,4,4,2.5); box(26,8,0,-9,0,.35);
     const p = new THREE.PMREMGenerator(renderer); scene.environment = p.fromScene(s,.02).texture; scene.environmentIntensity = .72; }
-  const key = new THREE.DirectionalLight(0xffffff,2.1); key.position.set(-3.4,11,6.5); key.castShadow = true; key.shadow.mapSize.set(1024,1024); key.shadow.radius = 5; key.shadow.normalBias = .03;
+  const key = new THREE.DirectionalLight(0xffffff,2.1); key.position.set(-1.3,11.4,6.4); key.castShadow = true; key.shadow.mapSize.set(1024,1024); key.shadow.radius = 5; key.shadow.normalBias = .03;
   Object.assign(key.shadow.camera,{left:-7,right:7,top:7,bottom:-6,near:1,far:28}); scene.add(key);
   const wash = new THREE.HemisphereLight(0xffffff,0xffffff,0); scene.add(wash);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(60,60), new THREE.ShadowMaterial({opacity:.24})); floor.rotation.x = -Math.PI/2; floor.position.y = -1.59; floor.receiveShadow = true; scene.add(floor);
@@ -75,21 +75,22 @@ function run() {
   $$('[data-try]').forEach(b => b.addEventListener('click', () => tries[b.dataset.try]()));
 
   // ---- Camera and layout -----------------------------------------------------
-  let free = 0, W = 1, H = 1, narrow = false, slot = [.56,.3,.52,.34], p = 0, px = 0, py = 0, sx = 0, sy = 0;
+  let free = 0, mid = .5, end = .47, W = 1, H = 1, narrow = false, slot = [.56,.3,.52,.34], p = 0, px = 0, py = 0, sx = 0, sy = 0;
   // Scroll: the parts come out, then hold still long enough to read before the page moves on.
   const part = p => ease(clamp((p-.05)/.55,0,1));
   const layout = () => { W = stage.clientWidth; H = stage.clientHeight; narrow = W < 900; renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2)); renderer.setSize(W,H,false); lines.setAttribute('viewBox',`0 0 ${W} ${H}`);
     // On a phone the object takes whatever height the text above and below leaves free.
-    free = $('.term').getBoundingClientRect().right+18;
+    free = $('.intro').getBoundingClientRect().right+18;
     const y = stage.getBoundingClientRect().top, gap = (a,b) => { const t = $(a).getBoundingClientRect().bottom-y, u = $(b).getBoundingClientRect().top-y; return [(t+u)/2/H, Math.max(.16,(u-t-24)/H)]; };
-    const low = $('.who').getBoundingClientRect().bottom-y;
+    end = ($('.notes').getBoundingClientRect().left-46)/W-.213; // apart, the rightmost part stops short of the labels
+    const low = $('.term').getBoundingClientRect().bottom-y; mid = (($('.intro h1').getBoundingClientRect().top-y+low)/2)/H; // beside the text, both share one centre line
     slot = [(low+H-14)/2/H, Math.max(.16,(H-low-44)/H),...gap('.what','.notes')]; scroll(); };
   const scroll = () => { const r = track.getBoundingClientRect(), span = r.height-H; p = span > 0 ? clamp(-r.top/span,0,1) : 0;
     const q = part(p); stage.style.setProperty('--p',q.toFixed(3)); stage.classList.toggle('apart', q > .5); stage.classList.toggle('moving', q > .04);
     for (const e of ['.intro','.keys']) $(e).inert = q > .5; wake(); };
   const frame = (q,d) => { // d: how far the door has swung // region of the stage the object should fill: centre x,y and width,height as fractions
     const room = (W-free-16)/W;
-    const a = narrow ? [mix(.5,.57,d),slot[0],.94,slot[1]] : [(free+(W-free-16)*mix(.47,.5,d))/W,.55,Math.min(.6,room),.68], b = narrow ? [.535,slot[2],.84,slot[3]] : [.515,.60,.47,.68];
+    const a = narrow ? [mix(.48,.57,d),slot[0],.9,slot[1]] : [(free+(W-free-16)*mix(.47,.5,d))/W,mid,Math.min(.6,room),.68], b = narrow ? [.51,slot[2],.79,slot[3]] : [end,W <= 1040 ? .585 : .545,.47,.68];
     let [cx,cy,w,h] = a.map((v,i) => mix(v,b[i],q)); const t = Math.tan(cam.fov*RAD/2), nw = mix(6.1*mix(1,narrow ? 1.27 : 1.42,d),8.4,q), nh = mix(narrow ? 5.3 : 4.3,narrow ? 6.3 : 6.4,q);
     let dist = Math.max(nw/(w*2*t*W/H), nh/(h*2*t)) + 1.5, yaw = mix(narrow ? .30 : .34,.58,q)+sx*.10, pitch = mix(.24,.33,q)-sy*.05;
     const target = new THREE.Vector3(mix(-.1,.1,q), mix(-.1,.25,q), mix(.3,.6,q));
@@ -128,10 +129,13 @@ function run() {
   const notes = $$('.notes li'); let markup = '';
   const annotate = q => {
     const box = stage.getBoundingClientRect(); let out = '';
-    if (q > .6) { const o = clamp((q-.6)/.3,0,1);
+    if (q > .84) { const o = clamp((q-.84)/.15,0,1); // labels wait until the parts have cleared their places
       if (narrow) notes.forEach((n,i) => { const [x,y] = at(mw.anchors[n.dataset.at]); out += `<g opacity="${o}"><circle class="dot" cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y+5}">${i+1}</text></g>`; });
-      else { const by = [...notes].sort((a,b) => at(mw.anchors[a.dataset.at])[1]-at(mw.anchors[b.dataset.at])[1]); by.forEach((n,i) => { if (n.style.order !== String(i)) n.style.order = i; });
-      notes.forEach(n => { const [x,y] = at(mw.anchors[n.dataset.at]), r = n.getBoundingClientRect(), y1 = r.top-box.top+14, x1 = r.left-box.left-12; const k = Math.max(x+10, x1-Math.abs(y1-y)-20); out += `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="5"/><path d="M${x+5} ${y}H${k}L${k+Math.min(Math.abs(y1-y),Math.max(0,x1-k))} ${y1}H${x1}"/></g>`; }); } }
+      else { // The latch and the turntable sit behind the control panel, seen from the labels: their lines drop through the gap and pass under it.
+      const pts = notes.map(n => { const [x,y] = at(mw.anchors[n.dataset.at]); return {n, x, y, low:{coupling:1, latch:2}[n.dataset.at]||0}; }).sort((a,b) => a.low-b.low || a.y-b.y);
+      pts.forEach(({n},i) => { if (n.style.order !== String(i)) n.style.order = i; }); let under = at(mw.anchors.foot)[1]; const side = at(mw.anchors.side)[0]+12; let up = null; // the line above: a line climbing past it starts far enough right not to cross it
+      pts.forEach(({n,x,y,low}) => { const r = n.getBoundingClientRect(), y1 = r.top-box.top+14, x1 = r.left-box.left-12; if (low) under = Math.max(under+16,y1);
+        const h = low ? under : y, k = Math.min(x1-6,Math.max(x+10, x1-Math.abs(y1-h)-14, y1 < h && n.dataset.at === 'interlock' ? side : 0, up && y1 < up.h ? up.k+10-(h-up.h) : 0)); up = {h,k}; out += `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="5"/><path d="M${low ? `${x} ${y+5}V${h}` : `${x+5} ${y}`}H${k}L${k+Math.min(Math.abs(y1-h),Math.max(0,x1-k))} ${y1}H${x1}"/></g>`; }); } }
     if (out !== markup) lines.innerHTML = markup = out;
   };
 

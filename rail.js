@@ -52,7 +52,7 @@ const draw = (k,t) => { if (!view.width) return; ctx.clearRect(0,0,view.width,vi
 let stops = [], on = -2, raf = 0, last = -1, free = 0;
 const move = () => { raf = 0; const y = scrollY, end = stops.length - 1; let k = 0; while (k < end && y >= stops[k + 1]) k++; // k sections are behind the reader
   const t = k === end ? 0 : Math.max(0,(y - stops[k])/(stops[k + 1] - stops[k])), at = k + t; if (at === last) return; last = at;
-  rail.style.setProperty('--at',at/ticks.length); rail.classList.toggle('free',y > free);
+  rail.style.setProperty('--at',at/ticks.length); rail.classList.toggle('free',y > free); rail.classList.toggle('moved',y > 24);
   const mid = 8 + at*44, room = view.clientHeight*.5 + 4; lit.setAttribute('y2',Math.max(8,mid - room)); lit.style.opacity = mid - room > 8 ? 1 : 0; ahead.setAttribute('y1',Math.min(272,mid + room)); ahead.style.opacity = mid + room < 272 ? 1 : 0;
   ticks.forEach((a,i) => a.classList.toggle('near',Math.abs(i + 1 - at)*44 < room));
   if (k - 1 !== on) { ticks[on]?.removeAttribute('aria-current'); on = k - 1; ticks[on]?.setAttribute('aria-current','true'); ticks.forEach((a,i) => a.classList.toggle('past',i <= on)); }
