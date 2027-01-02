@@ -1,10 +1,10 @@
-// Scenon: one room in four rendering styles, parted by three dividers. Drag one, or use the arrow keys; a style's name shows it whole, and once more brings all four back.
+// Scenon: one room in five rendering styles, parted by four dividers. Drag one, or use the arrow keys; a style's name shows it whole, and once more brings all five back.
 const view = document.querySelector('.styles'), picks = [...document.querySelectorAll('[data-style]')];
-if (view) { const bars = [...view.querySelectorAll('i')], rest = [25,50,75], row = document.querySelector('.picks'); let at = [...rest];
+if (view) { const bars = [...view.querySelectorAll('i')], rest = bars.map((_,i) => 100*(i + 1)/(bars.length + 1)), row = document.querySelector('.picks'); let at = [...rest];
   view.addEventListener('dragstart',e => e.preventDefault()); // otherwise the browser drags the picture away instead of the divider
   const set = (to,glide) => { at = to; view.classList.toggle('glide',!!glide); row.classList.toggle('glide',!!glide);
-    row.style.gridTemplateColumns = [0,1,2,3].map(k => `minmax(max-content,${(at[k] ?? 100) - (at[k-1] ?? 0)}fr)`).join(' '); // each name stays under its own strip
-    bars.forEach((b,i) => { view.style.setProperty('--' + 'abc'[i],at[i] + '%'); b.setAttribute('aria-valuenow',Math.round(at[i])); b.style.zIndex = at[i] > 50 ? 4 - i : 1 + i; }); // where dividers meet at an edge, the one that opens the next style is on top
+    row.style.gridTemplateColumns = picks.map((_,k) => `minmax(max-content,${(at[k] ?? 100) - (at[k-1] ?? 0)}fr)`).join(' '); // each name stays under its own strip
+    bars.forEach((b,i) => { view.style.setProperty('--' + 'abcd'[i],at[i] + '%'); b.setAttribute('aria-valuenow',Math.round(at[i])); b.style.zIndex = at[i] > 50 ? bars.length + 1 - i : 1 + i; }); // where dividers meet at an edge, the one that opens the next style is on top
     picks.forEach((x,k) => x.setAttribute('aria-pressed',String(at.every((v,i) => v === (i < k ? 0 : 100))))); };
   const slide = (i,v,glide) => { v = Math.max(0,Math.min(100,v)); set(at.map((u,k) => k < i ? Math.min(u,v) : k > i ? Math.max(u,v) : v),glide); }; // a divider pushes its neighbours along
   bars.forEach((b,i) => { let off = null;
